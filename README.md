@@ -136,7 +136,7 @@ illustration, then to an animated SVG. Nothing breaks.
 
 1. Import the repo into [Vercel](https://vercel.com).
 2. Set the same environment variables from step 2 in the Vercel project settings.
-3. Deploy.
+3. Deploy. Vercel redeploys automatically on later pushes to the production branch.
 
 PDFs are **not** required on Vercel. Ingest runs locally once; the deployed app only queries the Supabase database at runtime.
 
