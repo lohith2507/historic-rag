@@ -95,6 +95,12 @@ export async function retrieveChunks(query: string, opts: RetrieveOptions = {}):
     }));
 }
 
+/**
+ * Format retrieved chunks as numbered passage blocks for the chat prompt.
+ * Each header includes the source, the page when known (\`p.N\`), and the
+ * similarity when it is finite (\`relevance=\` to three decimals). An empty
+ * list returns "No relevant passages were retrieved."
+ */
 export function buildContext(chunks: ChunkMatch[]): string {
   if (chunks.length === 0) {
     return "No relevant passages were retrieved.";
