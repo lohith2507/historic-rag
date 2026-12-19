@@ -27,6 +27,10 @@ export type ArtworkScene = {
   similarity: number;
 };
 
+/**
+ * Credit line shown under a painting: artist and date, joined by a comma,
+ * or "Unknown artist" when both are missing, then the license after a middle dot.
+ */
 export function buildAttribution(row: Pick<ArtworkRow, "artist" | "date_text" | "license">): string {
   const who = [row.artist, row.date_text].filter(Boolean).join(", ") || "Unknown artist";
 
