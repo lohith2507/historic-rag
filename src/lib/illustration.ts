@@ -63,6 +63,13 @@ function readLabelledLine(raw: string, label: string): string | null {
   return value === "" ? null : value;
 }
 
+/**
+ * Parse the distill model's PROMPT and CAPTION lines.
+ * Returns null when the response is not a string or has no PROMPT line.
+ * A missing CAPTION falls back to "Scene from the retrieved passages".
+ * The prompt is cut to MAX_PROMPT_LENGTH (320) and the caption to
+ * MAX_CAPTION_LENGTH (120).
+ */
 export function parseDistillResponse(raw: string): { prompt: string; caption: string } | null {
   if (typeof raw !== "string") {
     return null;
