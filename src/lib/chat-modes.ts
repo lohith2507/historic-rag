@@ -75,6 +75,12 @@ export function findAnchorQuestion(messages: ChatTurn[]): string {
   return firstUser?.content.trim() ?? "";
 }
 
+/**
+ * Build the retrieval query for a follow-up mode.
+ * Default mode searches the topic as asked. The other modes append phrases that
+ * pull background, a full battle sequence, or an encounter list, while keeping
+ * the original topic (the anchor question, or the latest message if there is no anchor).
+ */
 export function buildRetrievalQuery(mode: AnswerMode, lastUserMessage: string, anchorQuestion: string): string {
   const topic = anchorQuestion || lastUserMessage;
 
@@ -113,3 +119,4 @@ export function retrievalLimit(mode: AnswerMode, hasSourceFilter: boolean): numb
 
   return hasSourceFilter ? 12 : 18;
 }
+
