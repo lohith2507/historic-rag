@@ -108,6 +108,12 @@ export function buildRetrievalQuery(mode: AnswerMode, lastUserMessage: string, a
   }
 }
 
+/**
+ * Choose how many chunks to retrieve for an answer mode.
+ * Battle-story and encounters ask for more passages: 16 with a source filter, 20 without.
+ * More-context asks for 14 with a source filter and 18 without.
+ * Default mode asks for 12 with a source filter and 18 without.
+ */
 export function retrievalLimit(mode: AnswerMode, hasSourceFilter: boolean): number {
   if (mode === "battle-story" || mode === "encounters") {
     return hasSourceFilter ? 16 : 20;
