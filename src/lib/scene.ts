@@ -127,6 +127,12 @@ export function parseSceneResponse(raw: string): Scene | null {
   };
 }
 
+/**
+ * Build the scene-generation prompt for an animated SVG illustration.
+ * The model is asked to draw only what the passages support and to reply with
+ * a CAPTION line plus one self-contained <svg>. Passages are cut to
+ * MAX_CONTEXT_LENGTH (2600), or replaced with "No relevant passages were retrieved."
+ */
 export function buildScenePrompt(question: string, context: string): string {
   return [
     "You illustrate scenes from the Indian epics as animated SVG.",
