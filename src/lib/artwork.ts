@@ -41,6 +41,12 @@ function cleanTitle(title: string): string {
   return title.replace(/\.(jpe?g|tiff?|png|webp)$/i, "").replace(/_/g, " ").trim();
 }
 
+/**
+ * Map a retrieved painting into the scene shown under a chat answer.
+ * Returns null when similarity is below ARTWORK_MIN_SIMILARITY, or when the
+ * image URL is missing or not https. The caption and alt text are the title
+ * with a trailing image extension removed and underscores turned into spaces.
+ */
 export function toArtworkScene(row: ArtworkRow): ArtworkScene | null {
   if (row.similarity < ARTWORK_MIN_SIMILARITY) {
     return null;
